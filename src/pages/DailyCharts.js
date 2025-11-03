@@ -11,10 +11,11 @@ export default function DailyChart() {
     axios.get("http://127.0.0.1:8000/api/daily-calculate/")
       .then(res => {
         // داده را آماده می‌کنیم: فقط رکوردهای امروز
+		console.log("dadeye daryafti",res.data);
         const todayStr = new Date().toISOString().slice(0,10);
         const todayData = res.data.filter(d => String(d.date).startsWith(todayStr))
           .map(d => ({
-            user: d.user,
+            user: d.username,
             total: d.total_bytes_used / (1024 * 1024) // MB
           }));
         setData(todayData);
@@ -34,9 +35,9 @@ export default function DailyChart() {
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="user" />
-          <YAxis />
-          <Tooltip />
+		  <XAxis dataKey="user" angle={-20} textAnchor="end" height={70} />
+          <YAxis tickFormatter={(v) => v.toFixed(1) + " MB"} />
+          <Tooltip formatter={(v) => v.toFixed(2) + " MB"} />
           <Bar dataKey="total" fill="#38bdf8" />
         </BarChart>
       </ResponsiveContainer>

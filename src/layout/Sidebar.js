@@ -55,6 +55,31 @@ export default function Sidebar() {
               })}
             >
               📊 چارت تحلیلی روزانه
+		  	        <li style={{marginTop:"30px" , marginBottom: "15px" }}>
+                       <NavLink
+                          to="/monthly"
+                          style={({ isActive }) => ({
+                             color: isActive ? "#38bdf8" : "white",
+                             textDecoration: "none",
+                              fontWeight: isActive ? "bold" : "normal",
+                    })}
+                      >
+                          📆 مصرف ماهیانه
+                        </NavLink>
+                    </li>
+
+                   <li style={{ marginBottom: "15px" }}>
+                      <NavLink
+                        to="/monthly-chart"
+                          style={({ isActive }) => ({
+                            color: isActive ? "#38bdf8" : "white",
+                              textDecoration: "none",
+                              fontWeight: isActive ? "bold" : "normal",
+                      })}
+                    >
+                           📊 چارت تحلیلی ماهانه
+                        </NavLink>
+                   </li>
 			</NavLink>
 		  </li>	
 		</ul>
