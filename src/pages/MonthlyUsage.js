@@ -19,10 +19,12 @@ export default function MonthlyUsage() {
 
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/Monthly-calculate/")
+      .get("http://127.0.0.1:8001/api/Monthly-calculate/")
       .then((res) => {
         const formattedData = res.data.map((item) => ({
-          ...item,
+          user:item.username,
+		  year:item.year,
+		  month:item.month,
           total_bytes_used:
             (item.total_bytes_used / (1024 * 1024 * 1024)).toFixed(2) + " GB",
         }));
@@ -36,15 +38,15 @@ export default function MonthlyUsage() {
   }, []);
 
   const handleExportCSV = () => {
-    window.open("http://127.0.0.1:8000/api/export/monthly/csv/", "_blank");
+    window.open("http://127.0.0.1:8001/api/export/monthly/csv/", "_blank");
   };
 
   const handleExportExcel = () => {
-    window.open("http://127.0.0.1:8000/api/export/monthly/excel/", "_blank");
+    window.open("http://127.0.0.1:8001/api/export/monthly/excel/", "_blank");
   };
 
   const handleExportPDF = () => {
-    window.open("http://127.0.0.1:8000/api/export/monthly/pdf/", "_blank");
+    window.open("http://127.0.0.1:8001/api/export/monthly/pdf/", "_blank");
   };
 
   if (loading) return <p>در حال بارگذاری داده‌ها...</p>;

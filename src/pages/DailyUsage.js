@@ -18,12 +18,13 @@ export default function DailyUsage() {
 
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/daily-calculate/")
+      .get("http://127.0.0.1:8001/api/daily-calculate/")
       .then((res) => {
         const formattedData = res.data.map((item) => ({
           user:item.username,
           total_bytes_used:
             (item.total_bytes_used / (1024 * 1024)).toFixed(2) + " MB",
+		  date:item.date,	
         }));
         setRows(formattedData);
         setLoading(false);
@@ -35,15 +36,15 @@ export default function DailyUsage() {
   }, []);
 
   const handleExportCSV = () => {
-    window.open("http://127.0.0.1:8000/api/export/daily/csv/", "_blank");
+    window.open("http://127.0.0.1:8001/api/export/daily/csv/", "_blank");
   };
 
   const handleExportExcel = () => {
-    window.open("http://127.0.0.1:8000/api/export/daily/excel/", "_blank");
+    window.open("http://127.0.0.1:8001/api/export/daily/excel/", "_blank");
   };
 
   const handleExportPDF = () => {
-    window.open("http://127.0.0.1:8000/api/export/daily/pdf/", "_blank");
+    window.open("http://127.0.0.1:8001/api/export/daily/pdf/", "_blank");
   };
 
   if (loading) return <p>در حال بارگذاری داده‌ها...</p>;

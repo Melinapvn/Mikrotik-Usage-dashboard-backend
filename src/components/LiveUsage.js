@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Box, Paper, Typography } from "@mui/material";
 
-export default function LiveUsage({ apiUrl = "http://127.0.0.1:8000/api/daily-usage/", refreshInterval = 10000 }) {
+export default function LiveUsage({ apiUrl = "http://127.0.0.1:8001/api/daily-usage/", refreshInterval = 10000 }) {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
 

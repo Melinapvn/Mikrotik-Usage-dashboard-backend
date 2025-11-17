@@ -5,7 +5,7 @@ import DailyUsage from "./pages/DailyUsage";
 import MonthlyUsage from "./pages/MonthlyUsage";
 import DailyChart from "./pages/DailyChart";
 import MonthlyChart from "./pages/MonthlyChart";
-
+import Test from "./pages/Test";
 
 function App() {
   return (
@@ -22,6 +22,7 @@ function App() {
             <Route path="/monthly" element={<MonthlyUsage />} />
 			<Route path="/daily-chart" element={<DailyChart />} />
 			<Route path="/monthly-chart" element={<MonthlyChart />} />
+			<Route path="/test" element={<Test />} />
           </Routes>
         </div>
 

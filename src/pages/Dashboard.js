@@ -20,8 +20,8 @@ export default function Dashboard() {
     const fetchAll = async () => {
       try {
         const [liveRes, dailyRes] = await Promise.all([
-          axios.get("http://127.0.0.1:8000/api/daily-usage/").catch(e => ({ data: [] })),
-          axios.get("http://127.0.0.1:8000/api/daily-calculate/").catch(e => ({ data: [] })),
+          axios.get("http://127.0.0.1:8001/api/daily-usage/").catch(e => ({ data: [] })),
+          axios.get("http://127.0.0.1:8001/api/daily-calculate/").catch(e => ({ data: [] })),
         ]);
         if (!mounted) return;
         setLiveUsage(Array.isArray(liveRes.data) ? liveRes.data : (liveRes.data.results || []));
