@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Box, Paper, Typography } from "@mui/material";
 
+
 export default function Dashboard() {
   const [liveUsage, setLiveUsage] = useState([]);
   const [dailyCalc, setDailyCalc] = useState([]); // from daily-calculate API
@@ -147,6 +148,7 @@ export default function Dashboard() {
             <Featured />
             <LiveUsage />
             <UserTable rows={liveUsage} />
+			
           </>
         )}
 

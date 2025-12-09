@@ -83,6 +83,18 @@ export default function Sidebar() {
               📊 چارت تحلیلی ماهانه
             </NavLink>
           </li>
+		  <li style={{ marginBottom: "15px", marginTop: "20px" }}>
+  <NavLink
+    to="/users"
+    style={({ isActive }) => ({
+      color: isActive ? "#38bdf8" : "white",
+      textDecoration: "none",
+      fontWeight: isActive ? "bold" : "normal",
+    })}
+  >
+    👤 مدیریت کاربران
+  </NavLink>
+</li>
         </ul>
       </nav>
     </div>

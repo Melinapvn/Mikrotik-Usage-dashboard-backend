@@ -16,15 +16,18 @@ export default function DailyUsage() {
     { field: "date", headerName: "تاریخ", width: 150 },
   ];
 
+  // ------------------------------
+  // 1) گرفتن داده اولیه
+  // ------------------------------
   useEffect(() => {
     axios
       .get("http://127.0.0.1:8001/api/daily-calculate/")
       .then((res) => {
         const formattedData = res.data.map((item) => ({
-          user:item.username,
+          user: item.username,
           total_bytes_used:
             (item.total_bytes_used / (1024 * 1024)).toFixed(2) + " MB",
-		  date:item.date,	
+          date: item.date,
         }));
         setRows(formattedData);
         setLoading(false);
@@ -35,18 +38,59 @@ export default function DailyUsage() {
       });
   }, []);
 
-  const handleExportCSV = () => {
-    window.open("http://127.0.0.1:8001/api/export/daily/csv/", "_blank");
-  };
+  // ------------------------------
+  // 2) WebSocket — ریل‌تایم آپدیت شدن
+  // ------------------------------
+  useEffect(() => {
+    const ws = new WebSocket("ws://127.0.0.1:8001/ws/daily_usage/");
 
-  const handleExportExcel = () => {
-    window.open("http://127.0.0.1:8001/api/export/daily/excel/", "_blank");
-  };
+    ws.onopen = () => console.log("WS DailyUsage connected");
 
-  const handleExportPDF = () => {
-    window.open("http://127.0.0.1:8001/api/export/daily/pdf/", "_blank");
-  };
+    ws.onmessage = (event) => {
+      const msg = JSON.parse(event.data);
+      console.log("📩 DailyUsage WS update:", msg);
 
+      if (msg.model === "daily") {
+        setRows((prev) => {
+          const username = msg.user;
+
+          const existingIndex = prev.findIndex((r) => r.user === username);
+
+          // حذف
+          if (msg.action === "delete") {
+            return prev.filter((r) => r.user !== username);
+          }
+
+          // اضافه / آپدیت
+          const newRow = {
+            user: username,
+            total_bytes_used:
+              (msg.total_bytes_used / (1024 * 1024)).toFixed(2) + " MB",
+            date: msg.date,
+          };
+
+          if (existingIndex !== -1) {
+            // آپدیت
+            const updated = [...prev];
+            updated[existingIndex] = newRow;
+            return updated;
+          } else {
+            // اضافه
+            return [...prev, newRow];
+          }
+        });
+      }
+    };
+
+    ws.onclose = () => console.log("WS DailyUsage closed");
+    ws.onerror = (err) => console.log("⚠ WS Error DailyUsage:", err);
+
+    return () => ws.close();
+  }, []);
+
+  // ------------------------------
+  // UI
+  // ------------------------------
   if (loading) return <p>در حال بارگذاری داده‌ها...</p>;
 
   return (
@@ -55,11 +99,9 @@ export default function DailyUsage() {
         rows={rows}
         columns={columns}
         pageSize={10}
-        rowsPerPageOptions={[10]}
         getRowId={(row) => `${row.user}_${row.date}`}
       />
 
-      {/* دکمه‌ها زیر جدول */}
       <div
         style={{
           marginTop: 20,
@@ -71,7 +113,9 @@ export default function DailyUsage() {
       >
         <Tooltip title="دانلود فایل CSV" arrow>
           <IconButton
-            onClick={handleExportCSV}
+            onClick={() =>
+              window.open("http://127.0.0.1:8001/api/export/daily/csv/", "_blank")
+            }
             sx={{
               backgroundColor: "#1976d2",
               color: "white",
@@ -85,7 +129,9 @@ export default function DailyUsage() {
 
         <Tooltip title="دانلود فایل Excel" arrow>
           <IconButton
-            onClick={handleExportExcel}
+            onClick={() =>
+              window.open("http://127.0.0.1:8001/api/export/daily/excel/", "_blank")
+            }
             sx={{
               backgroundColor: "#2e7d32",
               color: "white",
@@ -99,7 +145,9 @@ export default function DailyUsage() {
 
         <Tooltip title="دانلود فایل PDF" arrow>
           <IconButton
-            onClick={handleExportPDF}
+            onClick={() =>
+              window.open("http://127.0.0.1:8001/api/export/daily/pdf/", "_blank")
+            }
             sx={{
               backgroundColor: "#d32f2f",
               color: "white",
